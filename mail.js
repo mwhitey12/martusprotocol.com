@@ -1,5 +1,5 @@
 (() => {
-  const RECEIVER_URL = 'https://formsubmit.co/ajax/matt@martusprotocol.com';
+  const RECEIVER_URL = 'https://formsubmit.co/ajax/coordinator@martusoffice.com';
   const PREVIEW_NOTICE = 'This preview does not send messages yet. Your text is still here.';
 
   document.querySelectorAll('form[data-kind]').forEach((form) => {
