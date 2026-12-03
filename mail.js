@@ -1,5 +1,5 @@
 (() => {
-  const RECEIVER_URL = 'https://formsubmit.co/ajax/matt@martusprotocol.com';
+  const RECEIVER_URL = 'https://formsubmit.co/ajax/coordinator@martusoffice.com';
   const PREVIEW_NOTICE = 'This preview does not send messages yet. Your text is still here.';
 
   document.querySelectorAll('form[data-kind]').forEach((form) => {
@@ -27,10 +27,10 @@
       submit.disabled = true;
       submit.textContent = 'Sending…';
       fallback.hidden = true;
-      status.textContent = 'Sending…';
+      status.textContent = 'Sending… this can take up to a minute.';
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
+      const timeout = setTimeout(() => controller.abort(), 90000);   // FormSubmit replied in 24-63 s when measured (iss-9ec5d1cb44); wait longer than the slowest reply
       try {
         const response = await fetch(RECEIVER_URL, {
           method: 'POST',
