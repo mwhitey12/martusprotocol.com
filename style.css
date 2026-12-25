@@ -30,7 +30,6 @@
 
 * { box-sizing: border-box; }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 1.5rem;
   background: var(--ground);
 }
@@ -81,6 +80,7 @@ h1, h2, h3 { font-weight: 500; text-wrap: balance; color: var(--ink); }
 
 /* Gemini's floating header; Grok's footer is retained. */
 .site-footer { background: #f3ebe3; }
+body.page-partner { display: flex; flex-direction: column; min-height: 100vh; } .page-partner .site-footer { margin-top: auto; }
 .site-header {
   position: relative;
   z-index: 20;
@@ -714,7 +714,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .exhibits.offers a:focus-visible { outline-offset: -3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
